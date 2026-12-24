@@ -1,0 +1,20 @@
+[project]
+name = "selfheal"
+version = "0.1.0"
+description = "A Kubernetes operator that auto-remediates safe pod failures and escalates the rest with an LLM diagnosis"
+requires-python = ">=3.12"
+dependencies = [
+    "kopf>=1.45.2",
+    "kubernetes>=37.0.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
