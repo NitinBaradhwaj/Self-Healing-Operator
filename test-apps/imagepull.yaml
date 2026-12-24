@@ -1,0 +1,20 @@
+# Image tag doesn't exist -> ImagePullBackOff
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imagepull
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: imagepull}
+  template:
+    metadata:
+      labels: {app: imagepull}
+    spec:
+      containers:
+        - name: app
+          image: nginx:this-tag-does-not-exist
+          resources:
+            requests: {memory: 16Mi, cpu: 10m}
+            limits: {memory: 32Mi}

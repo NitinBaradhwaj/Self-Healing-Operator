@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: healthy
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: healthy}
+  template:
+    metadata:
+      labels: {app: healthy}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          resources:
+            requests: {memory: 32Mi, cpu: 10m}
+            limits: {memory: 64Mi}
