@@ -1,0 +1,23 @@
+# Holds 400 MiB under a 128 MiB limit -> OOMKilled.
+# NOT fixable within the guardrails: both attempts (160Mi, 200Mi) fail,
+# so the operator rolls back each time and finally escalates to a human.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oom-big
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: oom-big}
+  template:
+    metadata:
+      labels: {app: oom-big}
+    spec:
+      containers:
+        - name: hog
+          image: python:3.12-slim
+          command: ["python", "-c", "import time; x = b'x' * (400*1024*1024); time.sleep(10**9)"]
+          resources:
+            requests: {memory: 128Mi, cpu: 10m}
+            limits: {memory: 128Mi}

@@ -1,8 +1,12 @@
-# Start safe: the demo namespace is observe-only.
+# Demo namespace: auto-fix with short timings so you can watch a full cycle in minutes.
+# Real defaults are verifyAfterMinutes 5 and cooldownMinutes 30.
 apiVersion: selfheal.dev/v1alpha1
 kind: RemediationPolicy
 metadata:
   name: demo-policy
   namespace: demo
 spec:
-  mode: observe
+  mode: auto-fix
+  verifyAfterMinutes: 1
+  cooldownMinutes: 2
+  maxActionsPerHour: 10
