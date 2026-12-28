@@ -1,0 +1,82 @@
+# RemediationPolicy: tells the operator what it may do in one namespace.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: remediationpolicies.selfheal.dev
+spec:
+  group: selfheal.dev
+  scope: Namespaced
+  names:
+    kind: RemediationPolicy
+    plural: remediationpolicies
+    singular: remediationpolicy
+    shortNames: [rp]
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      additionalPrinterColumns:
+        - name: Mode
+          type: string
+          jsonPath: .spec.mode
+        - name: GitOps
+          type: string
+          jsonPath: .spec.gitops
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [mode]
+              properties:
+                mode:
+                  type: string
+                  enum: [observe, escalate-only, auto-fix]
+                  description: observe = log only; escalate-only = notify humans; auto-fix = may act within limits
+                oomKill:
+                  type: object
+                  properties:
+                    maxMemoryIncreasePercent:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 25
+                    maxAttempts:
+                      type: integer
+                      minimum: 0
+                      maximum: 5
+                      default: 2
+                    ceilingMemory:
+                      type: string
+                      default: 2Gi
+                    ceilingPercentOfNode:
+                      type: integer
+                      minimum: 1
+                      maximum: 90
+                      default: 50
+                cooldownMinutes:
+                  type: integer
+                  minimum: 0
+                  default: 30
+                maxActionsPerHour:
+                  type: integer
+                  minimum: 0
+                  default: 3
+                verifyAfterMinutes:
+                  type: integer
+                  minimum: 1
+                  default: 5
+                gitops:
+                  type: string
+                  enum: [escalate, pull-request]
+                  default: escalate
+                escalateTo:
+                  type: object
+                  properties:
+                    slackChannel:
+                      type: string

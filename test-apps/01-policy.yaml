@@ -1,0 +1,8 @@
+# Start safe: the demo namespace is observe-only.
+apiVersion: selfheal.dev/v1alpha1
+kind: RemediationPolicy
+metadata:
+  name: demo-policy
+  namespace: demo
+spec:
+  mode: observe
